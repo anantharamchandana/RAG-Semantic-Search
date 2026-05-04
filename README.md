@@ -1,17 +1,17 @@
 # RAG-Semantic-Search
 Enterprise document search using LangChain + Hugging Face - RAG pipeline built at Verizon Business
 
-Problem
+Problem:
 Enterprise sales and network operations teams at large telecom providers manage hundreds of runbooks, PDFs, and technical documents across SD-WAN and SD-LAN products. Finding the right information — a configuration step, a troubleshooting procedure, a product comparison — required manually searching through unstructured documents, leading to slow query resolution and inconsistent answers across teams.
 
-The ask: build a system that lets operators ask natural language questions and get accurate, grounded answers from internal documents — without hallucination, without manual search.
+The ask: 
+Build a system that lets operators ask natural language questions and get accurate, grounded answers from internal documents — without hallucination, without manual search.
 
-Approach
+Approach:
 Built a production RAG (Retrieval-Augmented Generation) pipeline that indexes enterprise documents and retrieves contextually relevant passages to ground LLM responses.
 
 
 Pipeline architecture:
-
 Documents (PDFs, runbooks, sales docs)
         ↓
    Document Loader (LangChain)
@@ -31,7 +31,7 @@ Key design decisions:
 System designed to cite source documents in every response — reducing hallucination risk and building operator trust
 
 
-Tech Stack
+Tech Stack:
 - Component            - Tool
 Orchestration          LangChain
 Embeddings             Hugging Face (sentence-transformers)
@@ -40,15 +40,14 @@ Document parsing       LangChain document loaders
 Language               Python
 Deployment             Verizon internal infrastructure
 
-Results
-
+Results:
 *Reduced operator query resolution time by 27% in production
 *Enabled semantic search across hundreds of enterprise runbooks, PDFs, and sales documents
 *Deployed for Aruba and Meraki SD-LAN sales assistant workflows at Verizon Business Group
 *Eliminated manual document trawling for network operations and sales teams
 
 
-What I learned
+What I learned:
 RAG systems fail in predictable ways — bad chunking loses context, poor embeddings return irrelevant passages, and LLMs hallucinate when retrieved context is ambiguous. The most important engineering work was not the model itself but the retrieval quality: tuning chunk size, overlap, and the number of retrieved passages had more impact on answer quality than any model choice.
 
 Note on code:
