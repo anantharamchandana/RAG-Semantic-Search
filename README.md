@@ -8,7 +8,10 @@ The ask: build a system that lets operators ask natural language questions and g
 
 Approach
 Built a production RAG (Retrieval-Augmented Generation) pipeline that indexes enterprise documents and retrieves contextually relevant passages to ground LLM responses.
+
+
 Pipeline architecture:
+
 Documents (PDFs, runbooks, sales docs)
         ↓
    Document Loader (LangChain)
